@@ -1,0 +1,55 @@
+Instance variables
+double mana เก็บค่ามานาปัจจุบันของตัวละคร
+double hp เก็บค่าพลังชีวิตปัจจุบันของตัวละคร
+double basespeed เก็บความเร็วพื้นฐานของตัวละคร
+int level เก็บเลเวลของตัวละคร
+sword sword เก็บดาบที่ตัวละครสวมอยู่
+shield shield เก็บโล่ที่ตัวละครสวมอยู่
+
+Instance methods
+int maxHP() คำนวณพลังชีวิตสูงสุด
+int maxMana() คำนวณมานาสูงสุด
+void levelUp() เพิ่มเลเวลของตัวละครขึ้น 1
+double maxRunSpeed() คำนวณความเร็ววิ่งแล้วหักค่าลดความเร็วของดาบและโล่ที่สวมอยู่
+void equipSword(sword s) สวมดาบ โดยต้องยังไม่มีดาบอยู่ ถ้ามีแล้วจะแสดงข้อความเตือนและไม่เปลี่ยนดาบ
+void equipShield(shield s) สวมโล่ โดยต้องยังไม่มีโล่อยู่ ถ้ามีแล้วจะแสดงข้อความเตือนและไม่เปลี่ยนโล่
+void unequipSword() ถอดดาบ (ตั้งค่าเป็น null)
+void unequipShield() ถอดโล่ (ตั้งค่าเป็น null)
+void attackBy(sword attacker) รับการโจมตีจากดาบ คำนวณดาเมจจากดาบของผู้โจมตี ถ้ามีโล่จะลดดาเมจด้วยค่าป้องกันของโล่แล้วหักจาก hp และแสดงผลบนหน้าจอ
+
+Constructors
+character(int level, double baseSpeed, sword sword, shield shield) สร้างตัวละครพร้อมดาบและโล่ และเพิ่ม characterCount
+character(int level, double baseSpeed) สร้างตัวละครแบบไม่มีดาบและโล่ โดยเรียกคอนสตรักเตอร์แบบแรกด้วย null
+
+Class variables
+static int characterCount เก็บจำนวนตัวละครที่สร้างขึ้นทั้งหมด
+
+---------- คลาส sword ----------
+
+Instance variables
+int level เก็บเลเวลของดาบ
+double baseDamage เก็บดาเมจพื้นฐานของดาบ
+
+Instance methods
+void levelUp() เพิ่มเลเวลของดาบขึ้น 1
+double damage() คำนวณดาเมจแล้วส่งค่ากลับ
+double swordSpeedDecrease(double r) คำนวณค่าความเร็วที่ดาบทำให้ลดแล้วส่งค่ากลับ
+
+Constructors
+sword(double baseDamage, int level) สร้างดาบโดยกำหนดดาเมจพื้นฐานและเลเวล
+sword(double baseDamage) สร้างดาบโดยกำหนดดาเมจพื้นฐาน เลเวลเริ่มต้นเป็น 1
+
+---------- คลาส shield ----------
+
+Instance variables
+int level เก็บเลเวลของโล่
+double baseDefense เก็บค่าป้องกันพื้นฐานของโล่
+
+Instance methods
+void levelUp() เพิ่มเลเวลของโล่ขึ้น 1
+double defense() คำนวณค่าป้องกันแล้วส่งค่ากลับ
+double shieldSpeedDecrease(double r) คำนวณค่าความเร็วที่โล่ทำให้ลดแล้วส่งค่ากลับ
+
+Constructors
+shield(double baseDefense, int level) สร้างโล่โดยกำหนดค่าป้องกันพื้นฐานและเลเวล
+shield(double baseDefense) สร้างโล่โดยกำหนดค่าป้องกันพื้นฐาน เลเวลเริ่มต้นเป็น 1
